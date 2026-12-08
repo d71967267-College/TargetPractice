@@ -14,21 +14,20 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        const float V1 = 5f;
-        float moveSpeed = V1;
+        float MoveSpeed = 5f;
 
         if (!Input.GetKey(KeyCode.W))
         {
             if (Input.GetKey(KeyCode.D))
             {
-                transform.Translate(0, Vector2.down * moveSpeed * Time.deltaTime, Space.World); ;
+                transform.Translate(0, MoveSpeed * T  ime.deltaTime * Vector2.down, Space.World);
             }
         }
         else
         {
-            transform.Translate(0, Vector2.up * moveSpeed * Time.deltaTime, Space.World);
+            transform.Translate(0, Vector2.up * MoveSpeed * Time.deltaTime, Space.World);
         }
-        Vector2 newVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        Vector2 newVelocity = new Vector2(transform.Translate * moveSpeed, rb.linearVelocity.y);
     }
         
 }
