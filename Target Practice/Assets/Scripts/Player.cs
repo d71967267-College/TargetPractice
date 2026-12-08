@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    private const float V = 5f;
     private Rigidbody2D rb;
 
     void Start()
@@ -13,15 +14,19 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float moveSpeed = 5f;
-        float moveInput = 0f;
-        if (Input.GetKey(KeyCode.A))
+        const float V1 = 5f;
+        float moveSpeed = V1;
+
+        if (!Input.GetKey(KeyCode.W))
         {
-            moveInput = -1f; // moves the player left
+            if (Input.GetKey(KeyCode.D))
+            {
+                transform.Translate(0, Vector2.down * moveSpeed * Time.deltaTime, Space.World); ;
+            }
         }
-        else if (Input.GetKey(KeyCode.D))
+        else
         {
-            moveInput = 1f; // moves right
+            transform.Translate(0, Vector2.up * moveSpeed * Time.deltaTime, Space.World);
         }
         Vector2 newVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
